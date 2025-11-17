@@ -1,0 +1,109 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(17, 17, 17, 0.87);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+/* Animated aurora gradient background */
+body {
+  margin: 0;
+  background: radial-gradient(900px 500px at 10% 10%, rgba(48, 164, 255, 0.18), transparent 60%),
+    radial-gradient(800px 450px at 90% 20%, rgba(210, 127, 255, 0.16), transparent 60%),
+    radial-gradient(700px 500px at 20% 90%, rgba(255, 195, 115, 0.16), transparent 60%),
+    #ffffff;
+  background-size: 140% 140%;
+  animation: auroraShift 18s ease-in-out infinite alternate;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtle grain overlay for depth */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 25% 20%, rgba(0, 0, 0, 0.06), transparent 40%),
+    radial-gradient(1px 1px at 75% 60%, rgba(0, 0, 0, 0.05), transparent 40%),
+    radial-gradient(1px 1px at 40% 80%, rgba(0, 0, 0, 0.04), transparent 40%);
+  background-size: 200px 200px, 240px 240px, 220px 220px;
+  mix-blend-mode: multiply;
+}
+
+/* Glowing floating orbs */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -20% -10% -30% -10%;
+  background:
+    radial-gradient(closest-side at 20% 30%, rgba(0, 146, 255, 0.18), transparent 60%),
+    radial-gradient(closest-side at 80% 25%, rgba(255, 0, 153, 0.18), transparent 60%),
+    radial-gradient(closest-side at 50% 85%, rgba(255, 170, 0, 0.16), transparent 60%);
+  filter: blur(60px) saturate(110%);
+  animation: floatBlobs 26s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes auroraShift {
+  0% {
+    background-position: 0% 0%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+@keyframes floatBlobs {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-2%, -1%, 0) scale(1.04);
+  }
+
+  100% {
+    transform: translate3d(2%, 1%, 0) scale(1.02);
+  }
+}
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  backdrop-filter: saturate(120%) blur(6px);
+  background: color-mix(in oklab, #ffffff 85%, rgba(255, 255, 255, 0.65) 15%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.10),
+    0 4px 16px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.60);
+}
+
+/* Gradient title flair */
+main h1,
+#app h1 {
+  color: #000000;
+  text-shadow: none;
+}
